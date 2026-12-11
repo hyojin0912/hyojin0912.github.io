@@ -1,5 +1,5 @@
 /* Hyojin Son — personal site
-   Typography: Newsreader (display/prose) + Inter (UI), with system fallbacks. */
+   Typography: system serif for display and prose, system sans for UI. No web fonts. */
 
 :root {
   --bg:        #fcfbf9;
@@ -14,8 +14,10 @@
   --accent2:   #9c4221;
   --shadow:    0 1px 2px rgba(20, 22, 26, .04), 0 8px 24px -16px rgba(20, 22, 26, .18);
 
-  --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+          "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Source Serif 4",
+           Georgia, "Apple SD Gothic Neo", serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --page: 62rem;

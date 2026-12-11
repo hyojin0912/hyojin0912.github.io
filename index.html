@@ -8,7 +8,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/favicon.svg">
 <meta name="theme-color" content="#0d6d60">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -25,7 +26,14 @@
       <a href="#publications">Publications</a>
       <a href="#writing">Writing</a>
       <a href="#education">Education</a>
+      <a class="lang" href="ko/">한국어</a>
     </nav>
+    <button class="themebtn" type="button" id="themebtn" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
+      </svg>
+    </button>
   </div>
 </div>
 
@@ -53,6 +61,13 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.4 21h5.2V9.1H2.4V21ZM9.4 9.1h5v1.6h.1c.7-1.2 2.3-2 4.1-2 4.3 0 5.1 2.6 5.1 6V21h-5.2v-5.6c0-1.3 0-3.1-1.9-3.1s-2.2 1.4-2.2 3V21H9.4V9.1Z"/>
         </svg>LinkedIn</a>
+      <a href="writing/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3.5h7.5L19 9v11.5H6z"/>
+          <path d="M13.5 3.5V9H19"/>
+          <path d="M9 13.2h7M9 16.6h4.5"/>
+        </svg>Writing</a>
     </div>
     <p class="lede">I am an AI research scientist in drug discovery. My PhD work at KAIST built
     structure-based deep learning for what a ligand <em>does</em> to a receptor rather than whether
@@ -401,7 +416,7 @@
     <ul class="cv">
       <li><span class="yr">2026&ndash;</span><div><b>AI Research Scientist</b>, AI Discovery ·
       SK Biopharmaceuticals</div></li>
-      <li><span class="yr"></span><div><b>Research trainee</b> · Institute for Basic
+      <li><span class="yr">2017</span><div><b>Research trainee</b> · Institute for Basic
       Science</div></li>
     </ul>
 
@@ -412,7 +427,7 @@
       <li><span class="yr"></span><div><b>MS</b>, Bio and Brain Engineering · KAIST</div></li>
       <li><span class="yr">2018</span><div><b>BS</b>, Bioinformatics · DGIST<br>
       <span class="sub">Advisor: Daehee Hwang</span></div></li>
-      <li><span class="yr"></span><div><b>Exchange student</b> · University of California,
+      <li><span class="yr">2014</span><div><b>Exchange student</b> · University of California,
       Berkeley</div></li>
     </ul>
   </section>
@@ -424,5 +439,21 @@
   </footer>
 
 </main>
+<script>
+(function () {
+  var b = document.getElementById('themebtn');
+  if (!b) { return; }
+  b.addEventListener('click', function () {
+    var r = document.documentElement;
+    var cur = r.getAttribute('data-theme');
+    if (!cur) {
+      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    var next = cur === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>

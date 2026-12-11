@@ -24,7 +24,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg:        #0e1013;
     --bg2:       #15181d;
     --fg:        #eceef1;
@@ -37,6 +37,20 @@
     --accent2:   #e08a63;
     --shadow:    0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -16px rgba(0, 0, 0, .6);
   }
+}
+
+:root[data-theme="dark"] {
+  --bg:        #0e1013;
+  --bg2:       #15181d;
+  --fg:        #eceef1;
+  --fg2:       #b7bcc4;
+  --muted:     #878d96;
+  --rule:      #262a31;
+  --rule-soft: #1d2127;
+  --accent:    #4ecdb8;
+  --accent-bg: #142b28;
+  --accent2:   #e08a63;
+  --shadow:    0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -16px rgba(0, 0, 0, .6);
 }
 
 * { box-sizing: border-box; }
@@ -108,6 +122,27 @@ img, svg { max-width: 100%; }
   white-space: nowrap;
 }
 .bar nav a:hover { color: var(--accent); }
+.bar nav a.lang {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.themebtn {
+  margin-left: .9rem;
+  padding: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--fg2);
+  cursor: pointer;
+  flex: none;
+}
+.themebtn:hover { color: var(--accent); }
+.themebtn svg { width: 1.05rem; height: 1.05rem; display: block; }
 
 /* ---------- page shell ---------- */
 

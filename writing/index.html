@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Hyojin Son</title>
+<meta name="description" content="Technical reports and notes by Hyojin Son on structure-based deep learning, assay provenance and the evaluation of compound–protein models.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/favicon.svg">
+<meta name="theme-color" content="#0d6d60">
+<link rel="stylesheet" href="../style.css?v=13">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="bar-name" href="../">Hyojin Son</a>
+    <nav>
+      <a href="../#research">Research</a>
+      <a href="../#work">Work</a>
+      <a href="../#publications">Publications</a>
+      <a href="./">Writing</a>
+    </nav>
+    <button class="themebtn" type="button" id="themebtn" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<main class="page" id="main">
+
+  <section id="posts">
+    <p class="eyebrow">Writing</p>
+    <h2 class="sec">Technical reports and notes</h2>
+    <p class="prose">Longer pieces that do not fit a paper: arguments about how models in this
+    field are evaluated, and what the data would have to look like for the evaluation to mean
+    something. Drafts stay up while they are still drafts.</p>
+
+    <div class="talk">
+      <p class="when">December 2026 <span class="draft">Draft</span></p>
+      <h3><a href="../reports/assay-provenance.html">Assay provenance as a first-class variable in
+      compound–protein evaluation</a></h3>
+      <p>Benchmarks that aggregate across assay types measure something other than what they
+      report. The report sets out what a provenance-stratified evaluation protocol would look
+      like, drawing the argument together from BASE, GPCRactDB and SynerGPCR.</p>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p>Hyojin Son · <a href="mailto:sonhyojin0912@gmail.com">sonhyojin0912@gmail.com</a> ·
+    <a href="https://github.com/hyojin0912">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/hyojin-son-260b46150">LinkedIn</a></p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var b = document.getElementById('themebtn');
+  if (!b) { return; }
+  b.addEventListener('click', function () {
+    var r = document.documentElement;
+    var cur = r.getAttribute('data-theme');
+    if (!cur) {
+      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    var next = cur === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

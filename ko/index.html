@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손효진 — GPCR 약리학을 위한 구조 기반 딥러닝</title>
+<meta name="description" content="손효진. 리간드로 유도된 GPCR 활성의 기전을 다루는 구조 기반 딥러닝. KAIST 바이오및뇌공학과 박사, SK바이오팜 AI Discovery.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/favicon.svg">
+<meta name="theme-color" content="#0d6d60">
+<link rel="stylesheet" href="../style.css?v=13">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="bar-name" href="#main">손효진</a>
+    <nav>
+      <a href="#research">연구</a>
+      <a href="#work">작업</a>
+      <a href="#industry">SK</a>
+      <a href="#talks">강연</a>
+      <a href="#publications">논문</a>
+      <a href="#education">학력</a>
+      <a class="lang" href="../">English</a>
+    </nav>
+    <button class="themebtn" type="button" id="themebtn" aria-label="밝은 화면과 어두운 화면 전환">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<main class="page" id="main">
+
+  <header class="profile">
+    <img class="avatar" src="../img/hyojin-son.jpg" alt="손효진">
+    <h1>손효진</h1>
+    <p class="role"><b>AI Research Scientist</b>, AI Discovery · SK바이오팜</p>
+    <p class="role">공학박사, 바이오및뇌공학과 · KAIST</p>
+    <p class="place">서울</p>
+    <div class="idlinks">
+      <a href="mailto:sonhyojin0912@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+          <path d="m3.5 6.5 8.5 6 8.5-6"/>
+        </svg>Email</a>
+      <a href="https://github.com/hyojin0912">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3Z"/>
+        </svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/hyojin-son-260b46150">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.4 21h5.2V9.1H2.4V21ZM9.4 9.1h5v1.6h.1c.7-1.2 2.3-2 4.1-2 4.3 0 5.1 2.6 5.1 6V21h-5.2v-5.6c0-1.3 0-3.1-1.9-3.1s-2.2 1.4-2.2 3V21H9.4V9.1Z"/>
+        </svg>LinkedIn</a>
+      <a href="../writing/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3.5h7.5L19 9v11.5H6z"/>
+          <path d="M13.5 3.5V9H19"/>
+          <path d="M9 13.2h7M9 16.6h4.5"/>
+        </svg>Writing</a>
+    </div>
+    <p class="lede">신약 디스커버리에서 AI를 연구한다. KAIST 박사과정에서는 리간드가 수용체에
+    결합하는지가 아니라 수용체를 어떻게 바꾸는지를 예측하는 구조 기반 딥러닝을 만들었다.
+    <span class="q">결합은 기능이 아니다.</span> 지금은 SK바이오팜에서 중개 연구 쪽 과제를 맡고
+    있다. 중개 예측 벤치마크, 디스커버리 업무에서의 대규모 언어모델, 에이전트 기반 약동학 모델링.</p>
+  </header>
+
+  <section id="research">
+    <p class="eyebrow">연구</p>
+    <h2 class="sec">데이터, 모델, 기전, 플랫폼</h2>
+    <p class="prose">한 줄기의 파이프라인이고, 순서가 그대로 제약이다. 기전을 버린 데이터로는
+    기전을 다루는 모델을 학습시킬 수 없고, 누수가 있는 벤치마크 위에서는 기전에 대한 주장을
+    믿을 수 없다.</p>
+
+    <div class="stage">
+      <div class="stage-no">01</div>
+      <div>
+        <div class="stage-head"><h3>데이터</h3></div>
+        <p>공개 생물활성 데이터는 화합물–단백질 쌍마다 하나의 수치로 뭉개지면서 무엇을 측정했는지를
+        버린다. 분석법 종류, BAO 포맷, 세포주, 기준 작용제. 그 출처 정보를 살린 채로 다시 만든다.
+        분석 레이어 기준으로는 SynerGPCR, 구조 기준으로는 GPCRactDB다.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-no">02</div>
+      <div>
+        <div class="stage-head"><h3>모델</h3></div>
+        <p>활성은 하나의 예측이 아니라 예측의 사슬이다. 그래서 구조도 계층적이다. 리간드–수용체
+        경계면의 교차 어텐션이 결합을 맡고, 이어지는 셀프 어텐션이 약 40 Å 떨어진 G 단백질
+        경계면까지 섭동을 전달한다.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-no">03</div>
+      <div>
+        <div class="stage-head"><h3>기전</h3></div>
+        <p>점수가 높은 모델이 곧 설명하는 모델은 아니다. 기여도는 신호를 나른다고 이미 알려진
+        잔기에, 잔기 단위 지도 없이 떨어져야 한다. DRY와 NPxxY 모티프가 그렇다. 벤치마크도 그
+        점수가 유사도의 다른 이름이 아닐 만큼은 어려워야 한다.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-no">04</div>
+      <div>
+        <div class="stage-head"><h3>플랫폼</h3></div>
+        <p>만든 자원은 데이터를 내려받을 수 있는 웹 서비스로 공개한다. 출처를 따지는 주장은 남이
+        직접 확인할 수 있을 때만 성립하기 때문이다.</p>
+        <ul>
+          <li><a href="https://synergpcr.kaist.ac.kr">SynerGPCR</a> — 화합물별, 표적별 네 단계
+          분석 사슬.</li>
+          <li><a href="https://synbi2024.kaist.ac.kr/base">BASE</a> — 유사도 기준으로 나눈 친화도
+          데이터셋을 요청 시점에 생성.</li>
+          <li><a href="https://synbi.kaist.ac.kr/synbidrug/index.html">SynbiDrug-R</a> — 약물이나
+          표적으로 찾는 재창출 후보.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <p class="eyebrow">프로젝트</p>
+    <h2 class="sec">주요 작업</h2>
+
+    <div class="talk">
+      <p class="when">Briefings in Bioinformatics 27(1), bbaf719, 2026 · 제1저자</p>
+      <h3>GPCRact</h3>
+      <p>리간드로 유도된 GPCR 활성을 결합과 알로스테릭 신호 전파로 나누어 3차원 분자 그래프 위에서
+      예측하는 계층적 E(n)-등변 GNN. 3클래스 균형 정확도 0.819로 서열 기반 모델보다 7.0–7.8%p
+      높다. 어텐션은 지도 없이 활성화 모티프를 찾아내고, 전산 상의 DRY 변이는 활성 예측만
+      떨어뜨리고 결합 예측은 그대로 둔다.
+      <a href="https://doi.org/10.1093/bib/bbaf719">논문</a> ·
+      <a href="https://github.com/hyojin0912/HJ-GPCRact">코드</a></p>
+    </div>
+
+    <div class="talk">
+      <p class="when">Journal of Cheminformatics 심사 중 · 제1저자</p>
+      <h3>SynerGPCR</h3>
+      <p>공개 출처 열 곳에서 모은 1,753,921건의 분석 기록을, 하나의 친화도 값으로 합치지 않고
+      화합물 단위의 네 기능 레이어로 분해했다. 한 레이어에서만 활성인 화합물의 승인 비율은 1%
+      미만, 네 레이어 모두에서 활성인 화합물은 16.2%다.
+      <a href="https://synergpcr.kaist.ac.kr">웹 서버</a> ·
+      <a href="https://github.com/hyojin0912/SynerGPCR">코드</a></p>
+    </div>
+
+    <div class="talk">
+      <p class="when">BMC Bioinformatics 25(1), 340, 2024 · 제1저자</p>
+      <h3>BASE</h3>
+      <p>구조 유사도 편향을 줄인 화합물–단백질 친화도 데이터셋을 만들어 주는 프레임워크이자 공개
+      서비스. 학습과 평가 양쪽에 걸친 near-duplicate이 성능을 부풀리면, 모델이 화학을 배운 것인지
+      가까움을 배운 것인지 구분할 수 없다.
+      <a href="https://doi.org/10.1186/s12859-024-05968-3">논문</a> ·
+      <a href="https://synbi2024.kaist.ac.kr/base">웹 서비스</a> ·
+      <a href="https://github.com/hyojin0912/HJ-DTA-DataBias">코드</a></p>
+    </div>
+
+    <div class="talk">
+      <p class="when">웹 플랫폼 · AI 기반 항암제 재창출</p>
+      <h3>SynbiDrug-R</h3>
+      <p>표적 탐색, 작용기전 분류, 효능 회귀 세 모델을 이어 붙였다. 세 예측을 따로 보여 주기
+      때문에, 하나로 합친 점수를 읽는 대신 어느 단계가 그 후보를 밀어 올렸는지 확인할 수 있다.
+      <a href="https://synbi.kaist.ac.kr/synbidrug/index.html">웹 플랫폼</a></p>
+    </div>
+  </section>
+
+  <section id="industry">
+    <p class="eyebrow">산업</p>
+    <h2 class="sec">SK바이오팜에서</h2>
+    <p class="prose">2026년 6월 AI Discovery 팀에 합류해 중개 연구 쪽 일을 한다. 공개할 수 있는
+    수준에서 세 갈래다.</p>
+    <ul class="patents">
+      <li><b>중개 예측 벤치마크.</b> 팀이 실제로 가진 데이터 위에서 모델 성능 수치가 의미를 갖도록
+      내부 평가셋을 만든다.</li>
+      <li><b>디스커버리 업무에서의 대규모 언어모델.</b> 실제로 도움이 되는 지점과 도움이 되는 것처럼
+      들리기만 하는 지점을 가린다.</li>
+      <li><b>약동학 에이전트.</b> 에이전트 기반 PK 모델링 초기 작업.</li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <p class="eyebrow">강연</p>
+    <h2 class="sec">초청 강연</h2>
+    <div class="talk">
+      <p class="when">2026년 5월 27일 · 부산 BEXCO</p>
+      <h3>AI Needs Biology: Structure-Based Deep Learning for Mechanistic Modeling of Allostery in
+      Ligand-Induced GPCR Activity</h3>
+      <p>한국생화학분자생물학회 2026 국제학술대회 초청 연사, <em>TIS4. The Big Question: What is
+      the Destiny of the “Wet Lab” in the AI Era?</em> 세션.</p>
+    </div>
+    <div class="talk">
+      <p class="when">2026년 12월 4일 · KIST 강릉</p>
+      <h3>Structure-based graph neural network for mechanistic modeling of allostery in
+      ligand-induced GPCR activity</h3>
+      <p>한국과학기술연구원 천연물인포매틱스연구센터 초청 세미나.</p>
+    </div>
+  </section>
+
+  <section id="publications">
+    <p class="eyebrow">논문</p>
+    <h2 class="sec">제1저자 논문과 특허</h2>
+    <ol class="pubs">
+      <li><b class="me">Son, H.</b>, Yi, G.-S. (2026). <span class="ttl">GPCRact: a hierarchical
+      framework for predicting ligand-induced GPCR activity via allosteric communication
+      modeling.</span> <em>Briefings in Bioinformatics</em> 27(1), bbaf719.
+      <a href="https://doi.org/10.1093/bib/bbaf719">doi:10.1093/bib/bbaf719</a></li>
+      <li><b class="me">Son, H.</b>, Lee, S., Yi, G.-S. (2026). <span class="ttl">SynerGPCR: an
+      AI-augmented GPCR database linking assay-chain completeness to clinical approval.</span>
+      <em>Journal of Cheminformatics</em>, 심사 중.</li>
+      <li><b class="me">Son, H.</b>, Lee, S., Kim, J., Park, H., Hwang, M. H., Yi, G.-S. (2024).
+      <span class="ttl">BASE: a web service for providing compound–protein binding affinity
+      prediction datasets with reduced similarity bias.</span> <em>BMC Bioinformatics</em> 25(1),
+      340. <a href="https://doi.org/10.1186/s12859-024-05968-3">doi:10.1186/s12859-024-05968-3</a></li>
+      <li>Bui, A. T. N.<sup>‡</sup>, <b class="me">Son, H.</b><sup>‡</sup>, Park, S.<sup>‡</sup>,
+      Oh, S., Kim, J.-S., Cho, J. H., Hwang, H.-J., Kim, J.-H., Yi, G.-S., Chi, S.-W. (2022).
+      <span class="ttl">Artificial intelligence-based identification of octenidine as a Bcl-xL
+      inhibitor.</span> <em>Biochemical and Biophysical Research Communications</em> 588, 97–103.
+      <sup>‡</sup> 공동 제1저자</li>
+    </ol>
+    <ul class="patents">
+      <li>이관수, <b>손효진</b>. 알로스테릭 신호 전파 딥러닝 모델을 이용한 약물 후보 예측 방법 및
+      장치. <em>출원.</em></li>
+      <li>이관수, <b>손효진</b>. 유사도 편향을 고려한 화합물–단백질 학습 데이터셋 구축 방법 및
+      장치. <em>출원.</em></li>
+    </ul>
+  </section>
+
+  <section id="writing">
+    <p class="eyebrow">글</p>
+    <h2 class="sec">기술 리포트</h2>
+    <div class="talk">
+      <p class="when">2026년 12월 <span class="draft">Draft</span></p>
+      <h3><a href="../reports/assay-provenance.html">Assay provenance as a first-class variable in
+      compound–protein evaluation</a></h3>
+      <p>분석법을 뭉뚱그린 벤치마크는 스스로 보고하는 것과 다른 것을 재고 있다는 주장과, 출처별로
+      층화한 평가 프로토콜의 모습. 영문으로 씀.
+      <a href="../writing/">전체 목록</a></p>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="eyebrow">배경</p>
+    <h2 class="sec">학력과 경력</h2>
+
+    <p class="cv-head">경력</p>
+    <ul class="cv">
+      <li><span class="yr">2026–</span><div><b>AI Research Scientist</b>, AI Discovery ·
+      SK바이오팜</div></li>
+      <li><span class="yr">2017</span><div><b>연수연구원</b> · 기초과학연구원(IBS)</div></li>
+    </ul>
+
+    <p class="cv-head">학력</p>
+    <ul class="cv">
+      <li><span class="yr">2026</span><div><b>박사</b>, 바이오및뇌공학과 · KAIST<br>
+      <span class="sub">지도교수 이관수</span></div></li>
+      <li><span class="yr"></span><div><b>석사</b>, 바이오및뇌공학과 · KAIST</div></li>
+      <li><span class="yr">2018</span><div><b>학사</b>, 바이오인포매틱스 · DGIST<br>
+      <span class="sub">지도교수 황대희</span></div></li>
+      <li><span class="yr">2014</span><div><b>교환학생</b> · University of California,
+      Berkeley</div></li>
+    </ul>
+  </section>
+
+  <footer class="site">
+    <p>손효진 · <a href="mailto:sonhyojin0912@gmail.com">sonhyojin0912@gmail.com</a> ·
+    <a href="https://github.com/hyojin0912">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/hyojin-son-260b46150">LinkedIn</a></p>
+  </footer>
+
+</main>
+<script>
+(function () {
+  var b = document.getElementById('themebtn');
+  if (!b) { return; }
+  b.addEventListener('click', function () {
+    var r = document.documentElement;
+    var cur = r.getAttribute('data-theme');
+    if (!cur) {
+      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    var next = cur === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

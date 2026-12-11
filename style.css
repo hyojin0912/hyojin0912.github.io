@@ -253,6 +253,7 @@ p { margin: 0 0 1rem; }
   transition: border-color .15s, color .15s;
 }
 .photos .badge svg { width: .85em; height: .85em; flex: none; }
+.photos:focus-visible { outline-offset: 4px; border-radius: 999px; }
 .photos:hover .avatar { filter: brightness(1.06); }
 .photos:hover .badge,
 .photos:focus-visible .badge { color: var(--accent); border-color: var(--accent); }

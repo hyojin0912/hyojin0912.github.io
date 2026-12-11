@@ -448,6 +448,42 @@ ul.patents li { margin: .3rem 0; }
   white-space: nowrap;
 }
 
+/* ---------- cv ---------- */
+
+.cv-head {
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 .5rem;
+}
+.cv-head:first-of-type { margin-top: .6rem; }
+ul.cv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--prose);
+}
+ul.cv li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: .9rem;
+  padding: .52rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: .93rem;
+  color: var(--fg2);
+}
+ul.cv li:last-child { border-bottom: 0; }
+.cv .yr {
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--accent);
+  padding-top: .18rem;
+}
+.cv b { color: var(--fg); font-weight: 620; }
+.cv .sub { color: var(--muted); font-size: .85rem; }
+
 /* ---------- footer ---------- */
 
 footer.site {
@@ -555,6 +591,7 @@ pre code { background: none; padding: 0; }
   body { font-size: 16px; }
   .profile h1 { font-size: 2rem; }
   .stage { grid-template-columns: 1fr; gap: .2rem; }
+  ul.cv li { grid-template-columns: 4rem 1fr; gap: .7rem; }
   .stage-no { padding-top: 0; }
 }
 

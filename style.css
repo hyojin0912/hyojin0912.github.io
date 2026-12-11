@@ -88,7 +88,7 @@ strong { font-weight: 600; }
 
 /* ---------- hero ---------- */
 
-.hero { padding: 4.5rem 0 3rem; }
+.hero { padding: 4.5rem 0 1rem; }
 .hero-grid {
   display: grid; grid-template-columns: 1fr 13.5rem; gap: 3rem; align-items: start;
 }
@@ -142,7 +142,7 @@ strong { font-weight: 600; }
 
 /* ---------- sections ---------- */
 
-section { padding: 3.4rem 0 .4rem; }
+section { padding: 3.4rem 0 .4rem; scroll-margin-top: 3.5rem; }
 .eyebrow {
   font-family: var(--sans); font-size: .6875rem; font-weight: 600;
   letter-spacing: .12em; text-transform: uppercase; color: var(--accent);

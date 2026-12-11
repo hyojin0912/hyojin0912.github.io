@@ -408,6 +408,7 @@ p { margin: 0 0 1rem; }
   margin: 1.4rem 0 .4rem;
   display: block;
 }
+figure { margin: 0; }
 figcaption {
   font-size: .8rem;
   color: var(--muted);

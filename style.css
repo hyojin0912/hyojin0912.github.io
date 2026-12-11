@@ -106,7 +106,7 @@ strong { font-weight: 600; }
 .hero .lede .q { color: var(--accent); font-style: italic; }
 
 .portrait {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%;
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 16%;
   border-radius: 10px; border: 1px solid var(--rule);
   box-shadow: var(--shadow); display: block;
 }
@@ -231,7 +231,7 @@ h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin: 0 0 .3
 .item .where { font-family: var(--sans); font-size: .75rem; color: var(--muted); margin: .2rem 0 0; }
 
 .talk-grid { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem; align-items: start; margin-top: 1.5rem; }
-.talk-photo { width: 100%; border-radius: 10px; border: 1px solid var(--rule); display: block; box-shadow: var(--shadow); }
+.talk-photo { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); display: block; box-shadow: var(--shadow); }
 @media (max-width: 46rem) { .talk-grid { grid-template-columns: 1fr; gap: 1.2rem; } }
 
 .draft {

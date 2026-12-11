@@ -3,139 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyojin Son — geometric deep learning for GPCR pharmacology</title>
-<meta name="description" content="Hyojin Son builds mechanism-aware models of ligand-induced GPCR activity, the curated bioassay data they need, and the public tools that make them usable.">
-<link rel="stylesheet" href="style.css?v=6">
+<title>Hyojin Son — structure-based deep learning for GPCR pharmacology</title>
+<meta name="description" content="Hyojin Son. Structure-based deep learning for mechanistic modeling of ligand-induced GPCR activity. KAIST Bio and Brain Engineering; AI Discovery, SK Biopharmaceuticals.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon.svg">
+<meta name="theme-color" content="#0d6d60">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <div class="bar">
   <div class="bar-in">
-    <span class="bar-name">Hyojin Son</span>
+    <a class="bar-name" href="#main">Hyojin Son</a>
     <nav>
       <a href="#research">Research</a>
-      <a href="#work">Projects</a>
-      <a href="#writing">Writing</a>
+      <a href="#work">Work</a>
+      <a href="#industry">Industry</a>
       <a href="#talks">Talks</a>
       <a href="#publications">Publications</a>
-      <a href="https://github.com/hyojin0912">GitHub</a>
+      <a href="#writing">Writing</a>
     </nav>
   </div>
 </div>
 
-<div class="page">
+<main class="page" id="main">
 
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <h1>Hyojin Son</h1>
-        <p class="role">
-          <b>Senior Research Scientist, AI Discovery</b> · SK Biopharmaceuticals<br>
-          Ph.D., Bio and Brain Engineering, KAIST
-        </p>
-        <p class="lede">I build mechanism-aware models of ligand-induced receptor activity, the
-        curated bioassay data they need, and the public tools that let other people use them. The
-        premise of the work is that <span class="q">binding is not function</span>: in a GPCR,
-        activity is decided roughly 40 Å away from the pocket the ligand occupies.</p>
-        <div class="links">
-          <a href="mailto:sonhyojin0912@gmail.com">Email</a>
-          <a href="https://github.com/hyojin0912">GitHub</a>
-          <a href="https://synergpcr.kaist.ac.kr">SynerGPCR</a>
-          <a href="reports/assay-provenance.html">Technical report</a>
-        </div>
-      </div>
-      <div class="portrait-wrap">
-        <img class="portrait" src="img/hyojin-son.jpg" alt="Hyojin Son">
-        <p class="portrait-cap">Daejeon, Republic of Korea</p>
-      </div>
+  <!-- ================= profile ================= -->
+  <header class="profile">
+    <img class="avatar" src="img/hyojin-son.jpg" alt="Hyojin Son">
+    <h1>Hyojin Son</h1>
+    <p class="role"><b>AI Scientist</b>, AI Discovery · SK Biopharmaceuticals</p>
+    <p class="role">Ph.D. candidate, Bio and Brain Engineering · KAIST</p>
+    <p class="place">Daejeon, Republic of Korea</p>
+    <div class="idlinks">
+      <a href="mailto:sonhyojin0912@gmail.com">Email</a>
+      <a href="https://github.com/hyojin0912">GitHub</a>
+      <a href="https://www.linkedin.com/in/hyojin-son-260b46150">LinkedIn</a>
+      <a href="https://synergpcr.kaist.ac.kr">SynerGPCR</a>
+      <a href="reports/assay-provenance.html">Technical report</a>
     </div>
+    <p class="lede">I build structure-based deep learning models for what a ligand <em>does</em> to a
+    receptor, not only whether it sticks to one. Most compound–protein models are trained on
+    affinity, so they answer a question pharmacology already took for granted:
+    <span class="q">binding is not function</span>. My work puts the mechanism back in the model —
+    allosteric signal propagation on 3D receptor graphs — and puts the assay back in the data, so
+    that a measured activity carries the layer it was measured at.</p>
+  </header>
 
-    <div class="stats">
-      <div><b>202,925</b><span>ligand–GPCR interactions curated across 295 human receptors</span></div>
-      <div><b>1,753,921</b><span>bioassay records consolidated from ten public sources</span></div>
-      <div><b>0.819</b><span>three-class balanced accuracy on ligand-induced activity</span></div>
-      <div><b>3 + 1</b><span>first-author papers published, one under review</span></div>
-    </div>
+  <div class="stats">
+    <div class="stat"><b>202,925</b><span>ligand–GPCR interactions, 295 human receptors</span></div>
+    <div class="stat"><b>1,753,921</b><span>assay records resolved into four functional layers</span></div>
+    <div class="stat"><b>0.819</b><span>3-class balanced accuracy on activity prediction</span></div>
+    <div class="stat"><b>4 + 2</b><span>first-author papers and filed patents</span></div>
   </div>
 
+  <!-- ================= research ================= -->
   <section id="research">
-    <p class="eyebrow">How the work fits together</p>
-    <h2>One engine, four layers</h2>
-    <p class="prose">Every project below is a stage of the same pipeline. Curated structural and
-    assay data feed a geometric model; the model's internals are read as a mechanistic claim and
-    tested by perturbation; what survives is released as a public resource rather than a figure.</p>
+    <p class="eyebrow">Research</p>
+    <h2 class="sec">Data, model, mechanism, platform</h2>
+    <p class="prose">One pipeline, built in that order, because each stage is limited by the one
+    before it. A mechanistic model cannot be trained on data that has thrown the mechanism away,
+    and a mechanistic claim cannot be trusted on a benchmark that leaks.</p>
 
-    <div class="flow">
-      <div class="flow-step">
-        <span class="k">01</span>
-        <h3>Data</h3>
-        <p class="what">GPCRactDB · SynerGPCR</p>
+    <div class="stage">
+      <div class="stage-no">01</div>
+      <div>
+        <div class="stage-head"><h3>Data</h3><span class="chip">Active</span></div>
+        <p>Public bioactivity is usually flattened into one number per compound–protein pair. That
+        step discards what was actually measured: assay type, BAO format, cell line, reference
+        agonist, source document. I rebuild the data keeping that provenance, so that a binding
+        constant and a β-arrestin reporter readout are never averaged into each other.</p>
         <ul>
-          <li><b>202,925</b> ligand–GPCR interactions</li>
-          <li><b>1,602</b> resolved structures</li>
-          <li><b>1.75 M</b> assay records, 4 layers</li>
-        </ul>
-      </div>
-
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 6h18"/><path d="M15.5 2.5 19 6l-3.5 3.5"/>
-        </svg>
-      </div>
-
-      <div class="flow-step">
-        <span class="k">02</span>
-        <h3>Model</h3>
-        <p class="what">GPCRact — hierarchical E(n)-equivariant GNN on 3D atomistic graphs</p>
-        <ul>
-          <li>binding stage, then <b>allosteric propagation</b></li>
-          <li><b>0.819</b> three-class balanced accuracy</li>
-          <li><b>−1.8 pp</b> on allosterically complex receptors</li>
-        </ul>
-      </div>
-
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 6h18"/><path d="M15.5 2.5 19 6l-3.5 3.5"/>
-        </svg>
-      </div>
-
-      <div class="flow-step">
-        <span class="k">03</span>
-        <h3>Mechanism</h3>
-        <p class="what">Attention read as a hypothesis, then perturbed</p>
-        <ul>
-          <li>attention lands on <b>DRY / NPxxY</b> unsupervised</li>
-          <li>in silico <b>R3.50A</b>: P(agonist) 0.916 → 0.457</li>
-          <li>binding prediction preserved</li>
-        </ul>
-      </div>
-
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 6h18"/><path d="M15.5 2.5 19 6l-3.5 3.5"/>
-        </svg>
-      </div>
-
-      <div class="flow-step">
-        <span class="k">04</span>
-        <h3>Platform</h3>
-        <p class="what">Public web services, not figures</p>
-        <ul>
-          <li><b>SynerGPCR</b> — assay-chain explorer</li>
-          <li><b>BASE</b> — bias-aware benchmark sets</li>
-          <li><b>SynbiDrug-R</b> — repurposing candidates</li>
+          <li><b>GPCRactDB</b> — 202,925 interactions, 295 human GPCRs, 1,602 resolved structures,
+          with a reproducible path from PDB entry to atomistic 3D graph.</li>
+          <li><b>SynerGPCR</b> — 1,753,921 records from ten sources resolved into four layers:
+          binding, G-protein, β-arrestin, reporter.</li>
         </ul>
       </div>
     </div>
 
-    <p class="eyebrow" style="margin-top:2.6rem">Scales</p>
-    <h2>Where this is going</h2>
-    <p class="prose">The same question keeps moving up one level of scale, from atoms to the
-    patient.</p>
+    <div class="stage">
+      <div class="stage-no">02</div>
+      <div>
+        <div class="stage-head"><h3>Model</h3><span class="chip">Active</span></div>
+        <p>Geometric deep learning on receptor structures. Activity is not one prediction but a
+        chain of them, so the architecture is hierarchical: a binding stage, then a propagation
+        stage that carries the perturbation to the effector interface. Beyond GPCRs, the same
+        framing applies wherever a target, a mechanism and an effect have to be predicted
+        separately rather than scored as one.</p>
+        <ul>
+          <li><b>E(n)-equivariant GNN with dual attention</b> — cross-attention for the
+          ligand–receptor interface, self-attention for intramolecular signal propagation across
+          the ~40 Å to the G-protein interface.</li>
+          <li><b>Three chained models in SynbiDrug-R</b> — target identification, mechanism-of-action
+          classification, and efficacy regression, run in sequence for anticancer repurposing
+          candidates.</li>
+          <li><b>MoA classification over GPCRactDB</b> — micro-F1 0.943 across receptor families.</li>
+          <li><b>Similarity-controlled baselines</b> — sequence and ligand-only models retrained on
+          split schemes that remove the leakage, as the honest comparison for the structural model.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-no">03</div>
+      <div>
+        <div class="stage-head"><h3>Mechanism</h3><span class="chip">Active</span></div>
+        <p>A model that scores well is not yet a model that explains. Two things have to hold: the
+        attribution has to land on residues pharmacology already knows carry the signal, and the
+        benchmark has to be hard enough that the score is not similarity in disguise. I treat
+        interpretation and evaluation as the same problem.</p>
+        <ul>
+          <li><b>Attention as attribution</b> — attention concentrates on the DRY and NPxxY
+          activation motifs with no residue-level supervision.</li>
+          <li><b>In silico perturbation</b> — mutating the DRY arginine (R3.50A) drops
+          P(agonist) from 0.916 to 0.457 while the binding prediction is retained, which is the
+          dissociation the architecture was built to produce.</li>
+          <li><b>Feature attribution</b> — SHAP-type attribution over descriptor and
+          interaction features, to see which signal a non-geometric baseline is really using.</li>
+          <li><b>BASE</b> — structural similarity between train and test inflates reported
+          performance in compound–protein affinity prediction; BASE builds datasets that reduce it,
+          and is the starting point for the evaluation argument in the report below.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-no">04</div>
+      <div>
+        <div class="stage-head"><h3>Platform</h3><span class="chip">Active</span></div>
+        <p>A model nobody can query is a figure in a paper. Each resource ships as a web service
+        with the underlying data downloadable, because the provenance argument only means something
+        if someone else can check it.</p>
+        <ul>
+          <li><b>synergpcr.kaist.ac.kr</b> — browse the four-layer assay chain per compound and per
+          target, with AI-completed layers marked as predictions.</li>
+          <li><b>SynbiDrug-R</b> — repurposing candidates with their predicted target, mechanism
+          and efficacy exposed together, not as a single score.</li>
+          <li><b>BASE</b> — dataset generation as a public service rather than a one-off split.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= trajectory ================= -->
+  <section id="trajectory">
+    <p class="eyebrow">Trajectory</p>
+    <h2 class="sec">Where this is going</h2>
+    <p class="prose">The same question at widening scale: does a perturbation here still matter
+    there?</p>
     <ul class="rail">
       <li><span class="scale">~10 Å</span> · <b>Atoms and residues.</b> Which contacts a ligand
       makes, and which residues carry the consequence.</li>
@@ -150,141 +168,247 @@
     </ul>
   </section>
 
+  <!-- ================= work ================= -->
   <section id="work">
     <p class="eyebrow">Projects</p>
-    <h2>Selected work</h2>
-    <div class="cards">
+    <h2 class="sec">Selected work</h2>
 
-      <div class="card">
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 160 104" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true">
+          <line x1="14" y1="30" x2="146" y2="30" stroke-width="1" opacity=".35"/>
+          <line x1="14" y1="74" x2="146" y2="74" stroke-width="1" opacity=".35"/>
+          <g>
+            <line x1="38" y1="30" x2="40" y2="74"/>
+            <line x1="54" y1="28" x2="52" y2="74"/>
+            <line x1="70" y1="30" x2="72" y2="74"/>
+            <line x1="86" y1="28" x2="84" y2="74"/>
+            <line x1="102" y1="30" x2="104" y2="74"/>
+            <line x1="118" y1="30" x2="116" y2="74"/>
+          </g>
+          <circle class="ac" cx="72" cy="18" r="5.5" fill="currentColor" stroke="none"/>
+          <g class="ac">
+            <path d="M74 26v38" stroke-dasharray="4 4"/>
+            <path d="M70 60l4 5 4-5"/>
+            <rect x="58" y="82" width="34" height="13" rx="4"/>
+          </g>
+        </svg>
+      </div>
+      <div>
         <h3>GPCRact</h3>
-        <p class="where">Briefings in Bioinformatics 27(1), 2026 · first author</p>
+        <p class="where">Briefings in Bioinformatics 27(1), bbaf719, 2026 · first author</p>
         <p>A hierarchical E(n)-equivariant GNN that splits ligand-induced GPCR activity into
-        binding and allosteric signal propagation on 3D molecular graphs, carrying the binding
-        perturbation across the ~40 Å between the orthosteric pocket and the G-protein interface.
-        Attention concentrates on canonical activation motifs with no residue-level supervision,
-        and an in silico mutation of the DRY arginine collapses the agonist prediction while
-        leaving the binding prediction intact.</p>
-        <div class="tags"><span>E(n)-EGNN</span><span>0.819 bal. acc.</span><span>3-class</span></div>
+        binding and allosteric signal propagation on 3D molecular graphs. Three-class balanced
+        accuracy 0.819, 7.0–7.8 points above sequence-based baselines; attention recovers the
+        canonical activation motifs unsupervised, and an in silico DRY mutation separates the
+        activity prediction from the binding prediction.</p>
         <div class="go">
           <a href="https://doi.org/10.1093/bib/bbaf719">Paper</a>
           <a href="https://github.com/hyojin0912/HJ-GPCRact">Code</a>
+          <span>E(n)-EGNN · dual attention · 295 receptors</span>
         </div>
       </div>
+    </div>
 
-      <div class="card">
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 160 104" fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <rect x="16" y="14" width="128" height="16" rx="4"/>
+          <rect x="16" y="37" width="100" height="16" rx="4"/>
+          <rect x="16" y="60" width="72" height="16" rx="4"/>
+          <rect class="ac" x="16" y="83" width="42" height="16" rx="4" fill="currentColor"
+                fill-opacity=".16"/>
+          <g class="ac" stroke-linecap="round">
+            <path d="M150 22v70" stroke-dasharray="4 5" opacity=".6"/>
+            <path d="M146 88l4 5 4-5" opacity=".6"/>
+          </g>
+        </svg>
+      </div>
+      <div>
         <h3>SynerGPCR</h3>
         <p class="where">Journal of Cheminformatics, under review · first author</p>
-        <p>A database that resolves 1,753,921 assay records from ten public sources into four
-        functional assay layers at the compound level, rather than collapsing them into one
-        affinity value. Compounds active at a single layer are approved at under 1%; compounds
-        active across all four at 16.2%. GPCRact predictions fill the missing G-protein and
-        β-arrestin layers, raising complete four-layer profiles from 228 to 1,022 compounds.</p>
-        <div class="tags"><span>1.75 M records</span><span>600 GPCRs</span><span>277,544 compounds</span></div>
+        <p>1,753,921 assay records from ten public sources resolved into four functional layers at
+        the compound level instead of collapsed into one affinity value. Compounds active at a
+        single layer are approved at under 1%; compounds active across all four, at 16.2%. GPCRact
+        predictions fill the missing G-protein and β-arrestin layers, taking complete four-layer
+        profiles from 228 to 1,022 compounds.</p>
         <div class="go">
           <a href="https://synergpcr.kaist.ac.kr">Web server</a>
           <a href="https://github.com/hyojin0912/SynerGPCR">Code</a>
+          <span>1.75 M records · 600 GPCRs · 277,544 compounds</span>
         </div>
       </div>
+    </div>
 
-      <div class="card">
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 160 104" fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <path class="ac" d="M80 10v84" stroke-dasharray="5 5"/>
+          <g fill="currentColor" stroke="none" opacity=".55">
+            <circle cx="34" cy="34" r="4"/><circle cx="50" cy="26" r="4"/>
+            <circle cx="46" cy="46" r="4"/><circle cx="28" cy="56" r="4"/>
+            <circle cx="60" cy="42" r="4"/><circle cx="40" cy="70" r="4"/>
+            <circle cx="58" cy="66" r="4"/>
+          </g>
+          <g class="ac" fill="currentColor" stroke="none">
+            <circle cx="104" cy="30" r="4"/><circle cx="122" cy="44" r="4"/>
+            <circle cx="108" cy="58" r="4"/><circle cx="128" cy="68" r="4"/>
+            <circle cx="112" cy="78" r="4"/>
+          </g>
+          <circle cx="72" cy="52" r="4" fill="currentColor" stroke="none" opacity=".55"/>
+          <circle class="ac" cx="90" cy="52" r="4" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div>
         <h3>BASE</h3>
-        <p class="where">BMC Bioinformatics 25(1), 2024 · first author</p>
-        <p>A framework and public service that builds drug–target affinity datasets with reduced
-        structural similarity bias, written because similarity-induced leakage between training and
-        test sets inflates reported performance in compound–protein affinity prediction. It is the
-        starting point for the evaluation argument in the technical report below.</p>
-        <div class="tags"><span>benchmarking</span><span>leakage</span><span>web service</span></div>
+        <p class="where">BMC Bioinformatics 25(1), 340, 2024 · first author</p>
+        <p>A framework and public service that builds compound–protein affinity datasets with
+        reduced structural similarity bias. Written because near-duplicates across the train/test
+        boundary inflate reported performance, so a model can look like it learned chemistry when
+        it learned proximity. This is where the evaluation argument in the report below starts.</p>
         <div class="go">
           <a href="https://github.com/hyojin0912/HJ-DTA-DataBias">Code</a>
+          <span>benchmarking · similarity leakage · web service</span>
         </div>
       </div>
+    </div>
 
-      <div class="card">
-        <h3>GPCRactDB and SynbiDrug-R</h3>
-        <p class="where">Data resources and web platforms</p>
-        <p>GPCRactDB covers 202,925 ligand–GPCR interactions across 295 human receptors and 1,602
-        resolved structures, with a reproducible pipeline from PDB entry to 3D atomistic graph.
-        SynbiDrug-R delivers AI-predicted anticancer repurposing candidates through a web
-        interface.</p>
-        <div class="tags"><span>295 receptors</span><span>1,602 structures</span><span>MoA F1 0.943</span></div>
+    <div class="entry">
+      <div class="thumb">
+        <svg viewBox="0 0 160 104" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" aria-hidden="true">
+          <rect x="14" y="20" width="36" height="26" rx="5"/>
+          <rect x="62" y="39" width="36" height="26" rx="5"/>
+          <rect class="ac" x="110" y="58" width="36" height="26" rx="5" fill="currentColor"
+                fill-opacity=".16"/>
+          <g class="ac">
+            <path d="M52 40l8 8"/><path d="M53 48h7v-7" stroke-width="1.4"/>
+            <path d="M100 59l8 8"/><path d="M101 67h7v-7" stroke-width="1.4"/>
+          </g>
+          <g stroke-width="1.2" opacity=".5">
+            <path d="M22 28h20"/><path d="M22 34h12"/>
+            <path d="M70 47h20"/><path d="M70 53h12"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h3>SynbiDrug-R</h3>
+        <p class="where">Web platform · AI-predicted anticancer repurposing</p>
+        <p>Three chained models behind one interface: target identification, then mechanism-of-action
+        classification, then efficacy regression. Candidates are served with each prediction exposed
+        separately, so a reviewer can see which of the three is carrying the recommendation instead
+        of reading one fused score.</p>
         <div class="go">
           <a href="https://github.com/hyojin0912">Repositories</a>
+          <span>target → mechanism → efficacy</span>
         </div>
       </div>
-
     </div>
   </section>
 
-  <section id="writing">
-    <p class="eyebrow">Writing</p>
-    <h2>Technical reports</h2>
-    <div class="item">
-      <h3><a href="reports/assay-provenance.html">Assay Provenance Is Not Metadata</a>
-      <span class="draft">Draft</span></h3>
-      <p class="where">Technical report · December 2026</p>
-      <p>Evaluation of machine-learned ligand activity models treats the origin of a measurement as
-      discardable metadata: binding and functional assays, different cell lines and different
-      reference agonists are aggregated into one number before a model ever sees it. This report
-      argues that the label, not only the split, is where the leakage lives, and proposes
-      provenance-stratified evaluation, with GPCRs as the case study.</p>
-    </div>
+  <!-- ================= industry ================= -->
+  <section id="industry">
+    <p class="eyebrow">Industry</p>
+    <h2 class="sec">At SK Biopharmaceuticals</h2>
+    <p class="prose">I joined the AI Discovery team in June 2026, working on the translational side
+    of discovery. Three threads, described at the level I can describe them publicly:</p>
+    <ul class="patents">
+      <li><b>Translational benchmarks.</b> Building internal evaluation sets for translational
+      prediction tasks, so that a model's reported performance means something on the data the
+      team actually has.</li>
+      <li><b>Large language models for discovery work.</b> Evaluating where they help and where
+      they only sound like they help.</li>
+      <li><b>A pharmacokinetic agent.</b> Early work on agent-based PK modeling — the exposure half
+      of the question at the end of the trajectory above.</li>
+    </ul>
   </section>
 
+  <!-- ================= talks ================= -->
   <section id="talks">
-    <p class="eyebrow">Talks</p>
-    <h2>Speaking</h2>
-    <div class="talk-grid">
-      <img class="talk-photo" src="img/talk-ksbmb.jpg" alt="Hyojin Son speaking at a conference">
-      <div>
-        <div class="item" style="padding-top:0;border-top:0">
-          <h3>Structure-based graph neural networks for mechanistic modeling of allostery in
-          ligand-induced GPCR activity</h3>
-          <p class="where">Invited seminar · Korea Institute of Science and Technology, Gangneung ·
-          4 December 2026</p>
-          <p>How a two-stage equivariant model separates binding from activation, what its attention
-          turns out to have learned, and why assay-chain completeness predicts clinical approval
-          better than affinity does.</p>
-        </div>
-      </div>
+    <p class="eyebrow">Speaking</p>
+    <h2 class="sec">Invited talks</h2>
+
+    <div class="talk">
+      <p class="when">27 May 2026 · BEXCO, Busan</p>
+      <h3>AI Needs Biology: Structure-Based Deep Learning for Mechanistic Modeling of Allostery in
+      Ligand-Induced GPCR Activity</h3>
+      <p>Invited speaker, KSBMB International Conference 2026, session <em>TIS4. The Big Question:
+      What is the Destiny of the “Wet Lab” in the AI Era?</em></p>
     </div>
+
+    <div class="talk">
+      <p class="when">4 December 2026 · KIST Gangneung</p>
+      <h3>Structure-based graph neural network for mechanistic modeling of allostery in
+      ligand-induced GPCR activity</h3>
+      <p>Invited seminar, Korea Institute of Science and Technology, Natural Product Informatics
+      Research Center.</p>
+    </div>
+
+    <figure>
+      <img class="talk-photo" src="img/talk-acop2026.jpg" alt="Hyojin Son presenting at ACoP 2026">
+      <figcaption>ACoP 2026.</figcaption>
+    </figure>
   </section>
 
+  <!-- ================= publications ================= -->
   <section id="publications">
     <p class="eyebrow">Publications</p>
-    <h2>Peer-reviewed work</h2>
+    <h2 class="sec">First-author papers and patents</h2>
+
     <ol class="pubs">
-      <li><b class="me">Son, H.</b>, Yi, G.-S. (2026). GPCRact: a hierarchical framework for
-      predicting ligand-induced GPCR activity via allosteric communication modeling.
-      <em>Briefings in Bioinformatics</em> 27(1), bbaf719.
+      <li><b class="me">Son, H.</b>, Yi, G.-S. (2026). <span class="ttl">GPCRact: a hierarchical
+      framework for predicting ligand-induced GPCR activity via allosteric communication
+      modeling.</span> <em>Briefings in Bioinformatics</em> 27(1), bbaf719.
       <a href="https://doi.org/10.1093/bib/bbaf719">doi:10.1093/bib/bbaf719</a></li>
 
-      <li><b class="me">Son, H.</b>, Lee, S., Yi, G.-S. (2026). SynerGPCR: an AI-augmented GPCR
-      database linking assay-chain completeness to clinical approval.
+      <li><b class="me">Son, H.</b>, Lee, S., Yi, G.-S. (2026). <span class="ttl">SynerGPCR: an
+      AI-augmented GPCR database linking assay-chain completeness to clinical approval.</span>
       <em>Journal of Cheminformatics</em>, under review.
       <a href="https://synergpcr.kaist.ac.kr">synergpcr.kaist.ac.kr</a></li>
 
       <li><b class="me">Son, H.</b>, Lee, S., Kim, J., Park, H., Hwang, M. H., Yi, G.-S. (2024).
-      BASE: a web service for providing compound–protein binding affinity prediction datasets with
-      reduced similarity bias. <em>BMC Bioinformatics</em> 25(1), 340.</li>
-
-      <li>Park, H., Kim, Y., Jo, H., Hwang, M. H., <b class="me">Son, H.</b>, Lee, S., Yi, G.-S.
-      (2025). Robust prognostic biomarkers and a risk prediction model specific to EGFR-mutated
-      lung adenocarcinoma patients via multicohort meta-analysis. <em>Heliyon</em> 11(6).</li>
+      <span class="ttl">BASE: a web service for providing compound–protein binding affinity
+      prediction datasets with reduced similarity bias.</span> <em>BMC Bioinformatics</em>
+      25(1), 340.</li>
 
       <li>Bui, A. T. N.<sup>‡</sup>, <b class="me">Son, H.</b><sup>‡</sup>, Park, S.<sup>‡</sup>,
       Oh, S., Kim, J.-S., Cho, J. H., Hwang, H.-J., Kim, J.-H., Yi, G.-S., Chi, S.-W. (2022).
-      Artificial intelligence-based identification of octenidine as a Bcl-xL inhibitor.
-      <em>Biochemical and Biophysical Research Communications</em> 588, 97–103.
+      <span class="ttl">Artificial intelligence-based identification of octenidine as a Bcl-xL
+      inhibitor.</span> <em>Biochemical and Biophysical Research Communications</em> 588, 97–103.
       <sup>‡</sup> co-first authors</li>
     </ol>
+
+    <ul class="patents">
+      <li>Yi, G.-S., <b>Son, H.</b> Method and apparatus for predicting drug candidates using an
+      allosteric signal propagation deep learning model. <em>Filed.</em></li>
+      <li>Yi, G.-S., <b>Son, H.</b> Method and apparatus for constructing compound–protein training
+      datasets considering similarity bias. <em>Filed.</em></li>
+    </ul>
   </section>
 
-  <footer>
-    <span>Hyojin Son · 2026</span>
-    <a href="mailto:sonhyojin0912@gmail.com">sonhyojin0912@gmail.com</a>
-    <a href="https://github.com/hyojin0912">github.com/hyojin0912</a>
+  <!-- ================= writing ================= -->
+  <section id="writing">
+    <p class="eyebrow">Writing</p>
+    <h2 class="sec">Technical reports</h2>
+    <div class="talk">
+      <p class="when">December 2026 <span class="draft">Draft</span></p>
+      <h3><a href="reports/assay-provenance.html">Assay provenance as a first-class variable in
+      compound–protein evaluation</a></h3>
+      <p>Why benchmarks that aggregate across assay types measure something other than what they
+      report, and what a provenance-stratified evaluation protocol would look like. Draws the
+      argument together from BASE, GPCRactDB and SynerGPCR.</p>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p>Hyojin Son · <a href="mailto:sonhyojin0912@gmail.com">sonhyojin0912@gmail.com</a> ·
+    <a href="https://github.com/hyojin0912">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/hyojin-son-260b46150">LinkedIn</a></p>
   </footer>
 
-</div>
+</main>
 </body>
 </html>

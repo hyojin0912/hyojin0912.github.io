@@ -7,9 +7,10 @@
 <meta name="description" content="Hyojin Son. Structure-based deep learning for mechanistic modeling of ligand-induced GPCR activity. KAIST Bio and Brain Engineering; AI Discovery, SK Biopharmaceuticals.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/favicon.svg">
-<meta name="theme-color" content="#0d6d60">
-<link rel="stylesheet" href="style.css?v=14">
+<meta name="theme-color" content="#0e1013">
+<link rel="stylesheet" href="style.css?v=15">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script src="site.js?v=1" defer></script>
 </head>
 <body>
 
@@ -26,14 +27,16 @@
       <a href="#publications">Publications</a>
       <a href="#writing">Writing</a>
       <a href="#education">Education</a>
-      <a class="lang" href="ko/">한국어</a>
     </nav>
-    <button class="themebtn" type="button" id="themebtn" aria-label="Switch colour theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
-      </svg>
-    </button>
+    <div class="bar-tools">
+      <a class="langbtn" href="ko/" lang="ko" hreflang="ko">한국어</a>
+      <button class="themebtn" type="button" id="themebtn" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -41,7 +44,18 @@
 
   <!-- ================= profile ================= -->
   <header class="profile">
-    <img class="avatar" src="img/hyojin-son.jpg" alt="Hyojin Son">
+    <button class="photos" type="button" id="photos" data-base="img/photos/"
+            aria-label="Open photos">
+      <img class="avatar" src="img/hyojin-son.jpg" alt="Hyojin Son">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8.3h3.2l1.4-2h6.8l1.4 2H20v10.2H4z" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="12" cy="13.3" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        Photos
+      </span>
+    </button>
     <h1>Hyojin Son</h1>
     <p class="role"><b>AI Research Scientist</b>, AI Discovery · SK Biopharmaceuticals</p>
     <p class="role">PhD, Bio and Brain Engineering · KAIST</p>
@@ -351,8 +365,10 @@
     </div>
 
     <figure>
-      <img class="talk-photo" src="img/talk-acop2026.jpg" alt="Hyojin Son presenting at ACoP 2026">
-      <figcaption>ACoP 2026.</figcaption>
+      <img class="talk-photo" src="img/talk-acop2026.jpg"
+      alt="Hyojin Son asking a question from the floor at ACoP 2026">
+      <figcaption>ACoP 2026, the American Conference on Pharmacometrics, held at the Gaylord
+      National Harbor just outside Washington, DC, in October 2026.</figcaption>
     </figure>
   </section>
 
@@ -439,21 +455,5 @@
   </footer>
 
 </main>
-<script>
-(function () {
-  var b = document.getElementById('themebtn');
-  if (!b) { return; }
-  b.addEventListener('click', function () {
-    var r = document.documentElement;
-    var cur = r.getAttribute('data-theme');
-    if (!cur) {
-      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    var next = cur === 'dark' ? 'light' : 'dark';
-    r.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-})();
-</script>
 </body>
 </html>

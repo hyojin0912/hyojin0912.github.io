@@ -7,9 +7,10 @@
 <meta name="description" content="손효진. 리간드로 유도된 GPCR 활성의 기전을 다루는 구조 기반 딥러닝. KAIST 바이오및뇌공학과 박사, SK바이오팜 AI Discovery.">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/favicon.svg">
-<meta name="theme-color" content="#0d6d60">
-<link rel="stylesheet" href="../style.css?v=14">
+<meta name="theme-color" content="#0e1013">
+<link rel="stylesheet" href="../style.css?v=15">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script src="../site.js?v=1" defer></script>
 </head>
 <body>
 
@@ -25,21 +26,34 @@
       <a href="#talks">강연</a>
       <a href="#publications">논문</a>
       <a href="#education">학력</a>
-      <a class="lang" href="../">English</a>
     </nav>
-    <button class="themebtn" type="button" id="themebtn" aria-label="밝은 화면과 어두운 화면 전환">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
-      </svg>
-    </button>
+    <div class="bar-tools">
+      <a class="langbtn" href="../" lang="en" hreflang="en">English</a>
+      <button class="themebtn" type="button" id="themebtn" aria-label="밝은 화면과 어두운 화면 전환">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 3.1a8.9 8.9 0 0 1 0 17.8Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
 
 <main class="page" id="main">
 
   <header class="profile">
-    <img class="avatar" src="../img/hyojin-son.jpg" alt="손효진">
+    <button class="photos" type="button" id="photos" data-base="../img/photos/"
+            aria-label="사진 보기">
+      <img class="avatar" src="../img/hyojin-son.jpg" alt="손효진">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8.3h3.2l1.4-2h6.8l1.4 2H20v10.2H4z" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="12" cy="13.3" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        사진
+      </span>
+    </button>
     <h1>손효진</h1>
     <p class="role"><b>AI Research Scientist</b>, AI Discovery · SK바이오팜</p>
     <p class="role">공학박사, 바이오및뇌공학과 · KAIST</p>
@@ -277,21 +291,5 @@
   </footer>
 
 </main>
-<script>
-(function () {
-  var b = document.getElementById('themebtn');
-  if (!b) { return; }
-  b.addEventListener('click', function () {
-    var r = document.documentElement;
-    var cur = r.getAttribute('data-theme');
-    if (!cur) {
-      cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    var next = cur === 'dark' ? 'light' : 'dark';
-    r.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-})();
-</script>
 </body>
 </html>

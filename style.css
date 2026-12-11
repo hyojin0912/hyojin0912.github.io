@@ -70,6 +70,17 @@ body {
 
 a { color: inherit; }
 
+/* Korean line breaking: break between words, not inside them */
+html[lang="ko"] body,
+html[lang="ko"] p,
+html[lang="ko"] li,
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 img, svg { max-width: 100%; }
 
 .skip {

@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/favicon.svg">
 <meta name="theme-color" content="#0d6d60">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -72,15 +72,13 @@
     <div class="stage">
       <div class="stage-no">01</div>
       <div>
-        <div class="stage-head"><h3>Data</h3><span class="chip">Active</span></div>
+        <div class="stage-head"><h3>Data</h3></div>
         <p>Public bioactivity is flattened into one number per compound–protein pair, which throws
         away what was measured: assay type, BAO format, cell line, reference agonist. I rebuild it
-        with that provenance intact.</p>
+        with that provenance kept — by assay layer in SynerGPCR, and by structure in GPCRactDB.</p>
         <ul>
-          <li><b>GPCRactDB</b> — 202,925 interactions, 295 human GPCRs, 1,602 resolved structures,
-          with a reproducible path from PDB entry to atomistic 3D graph.</li>
-          <li><b>SynerGPCR</b> — 1,753,921 records from ten sources, resolved into four layers:
-          binding, G-protein, β-arrestin, reporter.</li>
+          <li><b>GPCRactDB</b> — 202,925 interactions over 295 human GPCRs and 1,602 resolved
+          structures, with a reproducible path from PDB entry to atomistic 3D graph.</li>
         </ul>
       </div>
     </div>
@@ -88,19 +86,15 @@
     <div class="stage">
       <div class="stage-no">02</div>
       <div>
-        <div class="stage-head"><h3>Model</h3><span class="chip">Active</span></div>
+        <div class="stage-head"><h3>Model</h3></div>
         <p>Activity is a chain of predictions rather than one, so the architecture is hierarchical:
-        a binding stage, then a propagation stage that carries the perturbation to the effector
-        interface.</p>
+        cross-attention at the ligand–receptor interface for binding, then self-attention that
+        carries the perturbation across the ~40 Å to the G-protein interface.</p>
         <ul>
-          <li><b>E(n)-equivariant GNN with dual attention</b> — cross-attention at the
-          ligand–receptor interface, self-attention for propagation across the ~40 Å to the
-          G-protein interface.</li>
-          <li><b>Three chained models in SynbiDrug-R</b> — target identification, then
-          mechanism-of-action classification, then efficacy regression.</li>
-          <li><b>MoA classification over GPCRactDB</b> — micro-F1 0.943 across receptor families.</li>
+          <li><b>Mechanism-of-action classification</b> — micro-F1 0.943 across receptor families
+          on GPCRactDB.</li>
           <li><b>Similarity-controlled baselines</b> — sequence and ligand-only models retrained on
-          splits that remove the leakage, as the honest comparison.</li>
+          splits with the leakage removed, as the comparison the architecture has to beat.</li>
         </ul>
       </div>
     </div>
@@ -108,19 +102,16 @@
     <div class="stage">
       <div class="stage-no">03</div>
       <div>
-        <div class="stage-head"><h3>Mechanism</h3><span class="chip">Active</span></div>
+        <div class="stage-head"><h3>Mechanism</h3></div>
         <p>A model that scores well is not yet a model that explains. The attribution has to land on
-        residues known to carry the signal, and the benchmark has to be hard enough that the score
-        is not similarity in disguise.</p>
+        residues already known to carry the signal — the DRY and NPxxY motifs, with no
+        residue-level supervision — and the benchmark has to be hard enough that the score is not
+        similarity in disguise.</p>
         <ul>
-          <li><b>Attention as attribution</b> — attention concentrates on the DRY and NPxxY
-          activation motifs with no residue-level supervision.</li>
-          <li><b>In silico perturbation</b> — an R3.50A mutation drops P(agonist) from 0.916 to
-          0.457 while the binding prediction is retained.</li>
           <li><b>Feature attribution</b> — SHAP-type attribution over descriptor and interaction
           features, to see what a non-geometric baseline is really using.</li>
-          <li><b>BASE</b> — train/test structural similarity inflates reported affinity
-          performance; BASE builds datasets that reduce it.</li>
+          <li><b>Leakage-controlled benchmarks</b> — evaluation on splits that remove near-duplicate
+          compounds, generated with BASE.</li>
         </ul>
       </div>
     </div>
@@ -128,17 +119,16 @@
     <div class="stage">
       <div class="stage-no">04</div>
       <div>
-        <div class="stage-head"><h3>Platform</h3><span class="chip">Active</span></div>
+        <div class="stage-head"><h3>Platform</h3></div>
         <p>Each resource ships as a web service with the data downloadable, because a provenance
         argument only counts if someone else can check it.</p>
         <ul>
-          <li><a href="https://synergpcr.kaist.ac.kr">SynerGPCR</a> — the four-layer assay chain
-          per compound and per target, with AI-completed layers marked as predictions.</li>
+          <li><a href="https://synergpcr.kaist.ac.kr">SynerGPCR</a> — the four-layer assay chain,
+          per compound and per target.</li>
           <li><a href="https://synbi2024.kaist.ac.kr/base">BASE</a> — affinity datasets split by
-          similarity threshold, generated on demand rather than shipped as one fixed split.</li>
+          similarity threshold, generated on demand.</li>
           <li><a href="https://synbi.kaist.ac.kr/synbidrug/index.html">SynbiDrug-R</a> —
-          repurposing candidates searchable by drug or target, with target, mechanism and efficacy
-          shown separately.</li>
+          repurposing candidates searchable by drug or target.</li>
         </ul>
       </div>
     </div>
@@ -411,6 +401,8 @@
     <ul class="cv">
       <li><span class="yr">2026&ndash;</span><div><b>AI Research Scientist</b>, AI Discovery ·
       SK Biopharmaceuticals</div></li>
+      <li><span class="yr"></span><div><b>Research trainee</b> · Institute for Basic
+      Science</div></li>
     </ul>
 
     <p class="cv-head">Education</p>
@@ -418,7 +410,10 @@
       <li><span class="yr">2026</span><div><b>PhD</b>, Bio and Brain Engineering · KAIST<br>
       <span class="sub">Advisor: Gwan-Su Yi</span></div></li>
       <li><span class="yr"></span><div><b>MS</b>, Bio and Brain Engineering · KAIST</div></li>
-      <li><span class="yr">2018</span><div><b>BS</b> · DGIST</div></li>
+      <li><span class="yr">2018</span><div><b>BS</b>, Bioinformatics · DGIST<br>
+      <span class="sub">Advisor: Daehee Hwang</span></div></li>
+      <li><span class="yr"></span><div><b>Exchange student</b> · University of California,
+      Berkeley</div></li>
     </ul>
   </section>
 

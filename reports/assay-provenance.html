@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assay Provenance Is Not Metadata — Hyojin Son</title>
+<meta name="description" content="A technical report arguing that evaluation of machine-learned ligand activity models should treat assay provenance as a first-class variable, with GPCRs as the case study.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <h1>Assay Provenance Is Not Metadata</h1>
+  <p class="role">Rethinking evaluation of machine-learned ligand activity models, with GPCRs as
+  the case study</p>
+  <nav class="site">
+    <a href="../index.html">← Hyojin Son</a>
+    <span class="draft">Draft · December 2026</span>
+  </nav>
+</header>
+
+<p class="note">This is a working draft. Sections 3 and 4(c) are written at the level the public
+evidence currently supports and are marked where a quantitative audit is still outstanding. Claims
+attributed to a source were checked against that source unless the text says otherwise.</p>
+
+<h2>1. Introduction</h2>
+
+<p>Reported performance on structure-based ligand activity tasks is approaching its ceiling. A
+recent preprint classifying GPCR structures as active or inactive reports an AuROC of 0.991 on a
+temporal test set of 278 structures deposited in 2023–2024, and 0.995 in cross-validation, using
+protein language model embeddings over an equivariant graph network. Numbers in that range invite
+one of two readings: the task is solved, or the task as posed is not the task anyone needs solved.</p>
+
+<p>The standard diagnosis for a metric that outruns prospective utility is leakage between training
+and test sets, and the standard remedy is a better split: scaffold, temporal, or similarity-aware.
+That literature is now substantial and its conclusions are sound. This report argues that it is
+necessary and not sufficient, because it treats the label as a fixed quantity and asks only how
+examples are divided. In ligand activity prediction the label is not a fixed quantity. It is an
+aggregate over experiments that measured different things, and the aggregation is performed once at
+curation time and never revisited at evaluation time.</p>
+
+<p>The claim here is narrow and testable: assay provenance — what was measured, through which
+transducer, in which cell background, against which reference ligand — is a first-class variable in
+evaluation, and benchmarks that discard it cannot distinguish a model that has learned pharmacology
+from one that has learned an experimental frame.</p>
+
+<h2>2. What the label actually is</h2>
+
+<p>Three quantities are routinely merged into one target variable.</p>
+
+<ul>
+  <li><strong>Binding affinity</strong> (K<sub>i</sub>, K<sub>d</sub>) measures occupancy of the
+  receptor. It says nothing about what the receptor does once occupied.</li>
+  <li><strong>Functional potency</strong> (IC<sub>50</sub>, EC<sub>50</sub>) measures a downstream
+  readout — cAMP, calcium flux, β-arrestin recruitment, a BRET sensor — through one transducer, in
+  one cell background, usually normalized to one reference agonist.</li>
+  <li><strong>Efficacy</strong> (E<sub>max</sub>, τ) measures how much response a ligand produces at
+  saturation, and is the quantity that distinguishes a full agonist from a partial one.</li>
+</ul>
+
+<p>The pChEMBL convention places the first two on a single −log<sub>10</sub> scale, which makes them
+arithmetically combinable and pharmacologically not. The gap between a compound's pK<sub>i</sub> and
+its pEC<sub>50</sub> at the same receptor is not measurement noise. It is receptor reserve, signal
+amplification, and partial agonism — real phenomena with a direction and a magnitude.</p>
+
+<p>Curated resources inherit this. Papyrus, one of the more careful large-scale bioactivity
+collections, restricts itself to K<sub>i</sub>, K<sub>d</sub>, IC<sub>50</sub> and EC<sub>50</sub>,
+filters IC<sub>50</sub> and EC<sub>50</sub> values against the median of their compound–target pair,
+and trains its reference regressors to predict mean pChEMBL values. The paper does not classify
+assays as binding or functional, and does not discuss BAO format or cell line. This is not a
+criticism of the curation, which is explicit about what it keeps. It is an observation about what
+survives downstream: a modeling target that is a mean over experiments whose identities are no
+longer part of the evaluation.</p>
+
+<h2>3. How current benchmarks handle, and hide, provenance</h2>
+
+<p>Provenance is lost in stages rather than at once.</p>
+
+<table>
+  <tr><th>Stage</th><th>Provenance available</th><th>What reaches the model</th></tr>
+  <tr>
+    <td>Primary deposition (ChEMBL)</td>
+    <td>assay type, BAO format, cell line, target confidence score, source document, validity flags</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td>Curated collection (Papyrus and similar)</td>
+    <td>activity type, a quality label, reproducibility filtering</td>
+    <td>mean pChEMBL per compound–target pair</td>
+  </tr>
+  <tr>
+    <td>ML benchmark (MoleculeNet-style, LIT-PCBA-style)</td>
+    <td>little or none</td>
+    <td>a scalar, or a binary active/inactive call</td>
+  </tr>
+</table>
+
+<p class="note">Outstanding: this table is built from each resource's own description of itself. A
+column-level audit of the released files is needed before the report states it as fact, and the
+audit should record, for each resource, which fields exist in the distribution and which are used by
+any published evaluation.</p>
+
+<h2>4. Three failure modes</h2>
+
+<h3>(a) Label conflation across assay types</h3>
+
+<p>When binding and functional measurements of the same compound–target pair are averaged, the model
+is trained toward a quantity no experiment measured. A model that predicted either one correctly
+would be penalized relative to one that predicted the midpoint. The effect is largest exactly where
+the pharmacology is most interesting: partial agonists at receptors with high reserve.</p>
+
+<p>The size of this effect is an empirical question with a clean answer available: the distribution
+of |p<sub>binding</sub> − p<sub>functional</sub>| over compound–target pairs measured both ways.
+That number is not yet in this draft.</p>
+
+<h3>(b) Pathway-collapsed labels</h3>
+
+<p>A single scalar per compound–target pair cannot represent a ligand that is potent at one
+transducer and silent at another, which means a benchmark built on such scalars cannot reward a
+model that gets biased agonism right, and cannot penalize one that gets it wrong.</p>
+
+<p>Pathway-resolved labels exist in public form. GPCRdb's Biased Signaling Atlas covers roughly 80
+receptor entries and, for each, counts ligands tested together with those classed as
+balanced-reference, pathway-biased and physiology-biased, using Δlog(E<sub>max</sub>/EC<sub>50</sub>)
+and Δlog(τ/K<sub>A</sub>), with a bias factor of 5 or more as the threshold. The human μ-opioid
+receptor alone has 310 ligands tested, of which 7 are classed as pathway-biased and 40 as
+physiology-biased. BiasDB provides a separate collection.</p>
+
+<p>The point is the contrast. The pathway-resolved data is curated, public, and quantitative, and it
+is absent from the benchmarks on which GPCR activity models are compared.</p>
+
+<h3>(c) Provenance-correlated splits</h3>
+
+<p>Where most measurements for a target come from a small number of publications or a single assay
+platform, a random or scaffold-based split places training and test examples inside the same
+experimental frame. The model can then score well by learning that frame — its reference ligand, its
+cell background, its systematic offset — rather than the pharmacology.</p>
+
+<p class="note">Outstanding: this requires per-target counts of activities by source document and by
+assay platform, and the fraction of compounds whose every measurement comes from one document. The
+query specification exists; the numbers are not yet in this draft, so the section currently states a
+mechanism rather than a finding.</p>
+
+<h2>5. Split design is necessary but not sufficient</h2>
+
+<p>The leakage literature is right about what it covers. Redundancy analyses of LIT-PCBA, critiques
+of proteochemometric model evaluation, and audits of molecular benchmarks all show that reported
+performance falls, sometimes sharply, once near-duplicate examples are separated. Bias-aware
+construction of drug–target affinity datasets addresses structural similarity leakage directly.</p>
+
+<p>Provenance stratification is orthogonal rather than competing. Scaffold splitting asks whether
+the test compounds look like the training compounds. Provenance splitting asks whether the test
+measurements were made the way the training measurements were made. A dataset can pass the first
+cleanly and fail the second completely: a held-out scaffold measured in the same laboratory, on the
+same platform, against the same reference agonist, is not an out-of-distribution test of anything
+except chemistry.</p>
+
+<p>The concrete proposal is a held-out-source split: hold out a document, a platform, or an assay
+family, and report performance on it alongside the scaffold-split number. The gap between the two is
+itself the diagnostic.</p>
+
+<h2>6. Saturation versus relevance</h2>
+
+<p>Two results, placed side by side, make the argument better than either does alone.</p>
+
+<p>Binary activation-state classification from static structure reports AuROC 0.991 on a temporal
+test set. Its labels come from annotated crystal and cryo-EM structures: clean, structural, and
+largely free of the provenance problem described above, because a structure is either in an active
+conformation or it is not.</p>
+
+<p>Three-class prediction of ligand-induced activity — the quantity a project actually needs —
+reports balanced accuracy 0.819 in GPCRact, 7.0 to 7.8 percentage points above sequence baselines,
+degrading by 1.8 percentage points on allosterically complex receptors. The same model shows the
+mechanism is being learned rather than memorized: without residue-level supervision, attention
+concentrates on canonical activation motifs, and an in silico R3.50A mutation collapses P(agonist)
+from 0.916 to 0.457 while the binding prediction is retained.</p>
+
+<p>The task whose labels are clean is near its ceiling. The task whose labels are aggregates over
+heterogeneous assays sits almost twenty points lower, and that is where the remaining error lives.
+The field's headline metrics are drawn disproportionately from the first kind of task.</p>
+
+<h2>7. From assay chains to translation</h2>
+
+<p>If provenance matters for evaluation, it should also show up further down the decision chain.
+SynerGPCR consolidates 1,753,921 assay records from ten public databases into four functional assay
+layers at the compound level. Compounds active at a single layer reach clinical approval at under
+1%; those active across all four do so at 16.2%.</p>
+
+<p>The confounders have to be stated plainly, because the association is observational. Compounds
+that accumulate four layers of assay evidence are compounds someone invested in: the target is
+likely mature, the sponsor well resourced, and negative results less likely to be published. The
+association does not establish that completing the assay chain causes approval, and a reviewer who
+reads it that way should be corrected rather than accommodated.</p>
+
+<p>What the data does support is weaker and still useful: the assay layer at which a compound was
+characterized predicts how far it travels, which means evaluation should weight prediction tasks by
+their position in that chain rather than by how clean their labels happen to be.</p>
+
+<h2>8. A reporting checklist</h2>
+
+<p>Every released activity dataset should carry, per measurement: assay type, measured pathway or
+readout, cell background, reference ligand, target confidence, source document identifier, and the
+aggregation rule applied to duplicates. Every published evaluation should report the split
+definition including whether sources were stratified, performance under both scaffold and
+held-out-source splits, and calibrated uncertainty rather than a point estimate.</p>
+
+<p>A checklist without an implementation is a position paper. The intended accompaniment is a
+minimal harness that takes a standard activity table, constructs the two splits, and reports the gap.</p>
+
+<h2>9. Open problems</h2>
+
+<p>A provenance-aware benchmark needs a substrate with the metadata intact. GPCRactDB and SynerGPCR
+are candidates: 202,925 ligand–GPCR interactions across 295 human GPCRs, organized by functional
+assay layer rather than flattened to a scalar. Whether that structure supports a benchmark others
+would adopt, and how to handle targets where one layer is almost entirely missing, are open.</p>
+
+<p>Open too is how far any of this transfers. Kinases and ion channels have different assay
+conventions and a different ratio of binding to functional data, and the GPCR case may be unusually
+favorable to the argument.</p>
+
+<h2>10. Limitations</h2>
+
+<p>This is a methodological position piece and contains no new experimental data. Two of its three
+failure modes are supported by public sources; the third states a mechanism and awaits an audit.
+Several of the works cited in section 5 are cited for their conclusions as reported rather than from
+a full reading. And the author's own published work is among the material being criticized: BASE
+addressed similarity leakage and not provenance, and GPCRact was trained on labels aggregated in the
+way this report objects to.</p>
+
+<h2>Sources</h2>
+
+<ol class="refs">
+  <li>Son, H., Yi, G.-S. GPCRact: a hierarchical framework for predicting ligand-induced GPCR
+  activity via allosteric communication modeling. <em>Briefings in Bioinformatics</em> 27(1),
+  bbaf719 (2026).</li>
+  <li>Son, H., Lee, S., Kim, J., Park, H., Hwang, M. H., Yi, G.-S. BASE: a web service for providing
+  compound-protein binding affinity prediction datasets with reduced similarity bias.
+  <em>BMC Bioinformatics</em> 25(1), 340 (2024).</li>
+  <li>Son, H., Lee, S., Yi, G.-S. SynerGPCR: an AI-augmented GPCR database linking assay-chain
+  completeness to clinical approval. <em>Journal of Cheminformatics</em> (under review, 2026).</li>
+  <li>Béquignon, O. J. M. et al. Papyrus: a large scale curated dataset aimed at bioactivity
+  predictions. <em>Journal of Cheminformatics</em> (2023).
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9824924/">PMC9824924</a></li>
+  <li>GPCRdb Biased Signaling Atlas.
+  <a href="https://gpcrdb.org/biased_signalling/bias_rank_order_selection">gpcrdb.org</a></li>
+  <li>BiasDB: a comprehensive database for biased GPCR ligands.
+  <a href="https://www.biorxiv.org/content/10.1101/742643.full.pdf">bioRxiv 742643</a></li>
+  <li>Hyaline: geometric deep learning for prediction of GPCR activation states from structure.
+  bioRxiv (2026).</li>
+  <li>Data leakage and redundancy in the LIT-PCBA benchmark.
+  <a href="https://arxiv.org/abs/2507.21404">arXiv:2507.21404</a></li>
+  <li>All that glitters is not gold: importance of rigorous evaluation of proteochemometric models.
+  <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12529762/">PMC12529762</a></li>
+</ol>
+
+<footer class="site">
+  <p>Draft of December 2026. Comments welcome.</p>
+</footer>
+
+</div>
+</body>
+</html>

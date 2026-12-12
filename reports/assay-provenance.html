@@ -71,6 +71,11 @@ receptor reserve and partial agonism move the two apart by an amount that depend
 another. A target variable assembled this way carries a bias and a spread that no architecture can
 recover.</p>
 
+<p>The repair is to treat each quantity as its own module — which quantity, through which
+transducer, against which reference — and to keep the modules apart in the label, the prediction
+and the score. A scalar cannot hold them; a vector of three can, and each entry then has an
+experiment behind it that someone can go and check.</p>
+
 <h2>3. Where the provenance goes</h2>
 
 <p>It is lost in stages rather than at once. Each row below is what the resource says of itself.</p>
@@ -147,9 +152,9 @@ from annotated structures: a structure is in an active conformation or it is not
 problem barely touches it. Three-class prediction of ligand-induced activity, which is the quantity
 a project actually needs, sits near 0.82 balanced accuracy.</p>
 
-<p>The task with clean labels is near its ceiling. The task with aggregated labels is seventeen
-points lower, and that is where the remaining error lives. The field's headline metrics come
-disproportionately from the first kind of task.</p>
+<p>Those are different metrics and should not be subtracted. The point is where the headroom
+sits. The task with clean labels is near its ceiling; the task with aggregated labels is not, and
+the field's headline numbers come disproportionately from the first kind.</p>
 
 <h2>7. The same argument one level up</h2>
 

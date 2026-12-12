@@ -10,6 +10,13 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="../style.css?v=20">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+  /* Comment section (giscus). Scoped here: the widget lives on this page only. */
+  #comments { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  #comments h2 { margin-top: 0; }
+  #comments .giscus, #comments .giscus-frame { width: 100%; }
+  #comments .giscus-frame { border: 0; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -220,6 +227,76 @@ to.</p>
   2026). Source of the assay-layer figures in section 7.</li>
   <li>Son, H. et al. BASE. <em>BMC Bioinformatics</em> 25(1), 340 (2024).</li>
 </ol>
+
+<section id="comments">
+  <h2>의건 남기기</h2>
+  <p class="note">GitHub 계정으로 이 글에 바로 의견을 남길 수 있습니다. 남긴 의견은 이 사이트 저장소의
+  GitHub Discussions에 기록됩니다.</p>
+  <div id="giscus"></div>
+</section>
+
+<script>
+(function () {
+  /* giscus comments.
+     REPO and REPO_ID are filled in. CATEGORY_ID still has to come from
+     https://giscus.app, which only generates it after (1) Discussions is enabled on
+     hyojin0912/hyojin0912.github.io and (2) the giscus GitHub App is installed on
+     that repository. Paste the data-category-id that giscus.app shows into
+     CATEGORY_ID below, and put the matching category name in CATEGORY.
+     While CATEGORY_ID is still the placeholder, nothing is loaded and the section
+     above is hidden, so visitors never see a broken comment box. */
+  var REPO = 'hyojin0912/hyojin0912.github.io';
+  var REPO_ID = 'R_kgDOWPpEKA';
+  var CATEGORY = 'Comments';
+  var CATEGORY_ID = 'PASTE_CATEGORY_ID_HERE';
+
+  var host = document.getElementById('giscus');
+  var section = document.getElementById('comments');
+  if (!host || !section) { return; }
+
+  if (!CATEGORY_ID || CATEGORY_ID.indexOf('PASTE_') === 0) {
+    section.hidden = true;
+    return;
+  }
+
+  function theme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  var el = document.createElement('script');
+  el.src = 'https://giscus.app/client.js';
+  el.async = true;
+  el.crossOrigin = 'anonymous';
+  el.setAttribute('data-repo', REPO);
+  el.setAttribute('data-repo-id', REPO_ID);
+  el.setAttribute('data-category', CATEGORY);
+  el.setAttribute('data-category-id', CATEGORY_ID);
+  el.setAttribute('data-mapping', 'pathname');
+  el.setAttribute('data-strict', '1');
+  el.setAttribute('data-reactions-enabled', '1');
+  el.setAttribute('data-emit-metadata', '0');
+  el.setAttribute('data-input-position', 'top');
+  el.setAttribute('data-theme', theme());
+  el.setAttribute('data-lang', 'ko');
+  el.setAttribute('data-loading', 'lazy');
+  host.appendChild(el);
+
+  /* Keep the widget on the same theme as the page. */
+  function send(t) {
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, 'https://giscus.app');
+    }
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function () { send(theme()); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === 'theme') { send(theme()); }
+  });
+})();
+</script>
 
 <footer class="site">
   <p>Draft of December 2026. Comments welcome.</p>

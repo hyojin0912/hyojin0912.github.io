@@ -479,6 +479,75 @@ p { margin: 0 0 1rem; }
 }
 .thumb svg { display: block; width: 100%; height: auto; }
 .thumb .ac { color: var(--accent); }
+
+/* ---------- thumbnail motion ----------
+   Each loop carries the figure's own argument: a ligand docking and the
+   signal reaching the G-protein, the assay chain filling layer by layer,
+   near-duplicates pulled apart by the similarity threshold, and three
+   models firing in order. Slow and low-contrast on purpose. */
+.thumb svg * { transform-box: fill-box; }
+
+.thumb .lig { transform-origin: center; animation: hj-dock 6s ease-in-out infinite; }
+.thumb .sig { opacity: 0; animation: hj-signal 6s ease-in-out infinite; }
+.thumb .gbox { animation: hj-wake 6s ease-in-out infinite; }
+@keyframes hj-dock {
+  0%, 12% { transform: translateY(-3px); }
+  26%, 100% { transform: translateY(0); }
+}
+@keyframes hj-signal {
+  0%, 26% { opacity: 0; transform: translateY(0); }
+  32% { opacity: 1; }
+  58% { opacity: 1; transform: translateY(30px); }
+  66%, 100% { opacity: 0; transform: translateY(30px); }
+}
+@keyframes hj-wake {
+  0%, 58% { fill-opacity: 0; }
+  70%, 88% { fill-opacity: .22; }
+  100% { fill-opacity: 0; }
+}
+
+.thumb .lay { transform-origin: left center; animation: hj-fill 7s ease-in-out infinite; }
+.thumb .l2 { animation-delay: .45s; }
+.thumb .l3 { animation-delay: .9s; }
+.thumb .l4 { animation-delay: 1.35s; }
+@keyframes hj-fill {
+  0% { transform: scaleX(.06); opacity: .3; }
+  14%, 82% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(.06); opacity: .3; }
+}
+
+.thumb .dupL { animation: hj-split-l 6.5s ease-in-out infinite; }
+.thumb .dupR { animation: hj-split-r 6.5s ease-in-out infinite; }
+.thumb .thr { animation: hj-sweep 6.5s linear infinite; }
+@keyframes hj-split-l {
+  0%, 20% { transform: translateX(0); }
+  48%, 78% { transform: translateX(-9px); }
+  100% { transform: translateX(0); }
+}
+@keyframes hj-split-r {
+  0%, 20% { transform: translateX(0); }
+  48%, 78% { transform: translateX(9px); }
+  100% { transform: translateX(0); }
+}
+@keyframes hj-sweep {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -20; }
+}
+
+.thumb .st, .thumb .arr { animation: hj-stage 6s ease-in-out infinite; }
+.thumb .arr1 { animation-delay: .5s; }
+.thumb .st2 { animation-delay: 1s; }
+.thumb .arr2 { animation-delay: 1.5s; }
+.thumb .st3 { animation-delay: 2s; }
+@keyframes hj-stage {
+  0%, 100% { opacity: .45; }
+  12%, 40% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb svg * { animation: none !important; opacity: 1; }
+  .thumb .sig { display: none; }
+}
 .entry h3 {
   font-size: 1.12rem;
   margin: 0 0 .18rem;

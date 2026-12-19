@@ -759,6 +759,7 @@ nav.site {
   border-bottom: 1px solid var(--rule-soft);
 }
 nav.site a { color: var(--accent); text-decoration: none; }
+nav.site .posted { color: var(--muted); margin-left: .6rem; }
 
 .wrap {
   max-width: var(--prose);

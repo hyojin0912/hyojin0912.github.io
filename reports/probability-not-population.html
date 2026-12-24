@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Calibrated Probability Is Not a State Population · Hyojin Son</title>
+<meta name="description" content="A well-calibrated activity score is a frequency over a population of ligands, not an occupancy over a receptor's conformational states. Efficacy lives in the second one, and binary labels never contained it.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../style.css?v=21">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<style>
+  /* Comment section (giscus). Scoped here: the widget lives on this page only. */
+  #comments { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+  #comments h2 { margin-top: 0; }
+  #comments .giscus, #comments .giscus-frame { width: 100%; }
+  #comments .giscus-frame { border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="site">
+  <h1>A Calibrated Probability Is Not a State Population</h1>
+  <p class="role">Calibration is a frequency over a set of ligands. Efficacy is an occupancy
+  over a receptor's states. Only one of them is in the labels</p>
+  <nav class="site">
+    <a href="../index.html">← Hyojin Son</a>
+    <a href="../writing/">All writing</a>
+    <span class="posted">December 2026</span>
+  </nav>
+</header>
+
+<p>An activity model that scores a ligand 0.9 is not saying the receptor spends 90% of its time
+in the active state. It is saying something about a population of ligands, not about a
+population of conformations. The two get conflated, and I have caught myself doing it when a
+calibration curve looked good.</p>
+
+<h2>Why the confusion is tempting</h2>
+
+<p>A softmax over logits, <em>e<sup>z<sub>i</sub></sup> / Σ e<sup>z<sub>j</sub></sup></em>, has
+the same functional form as a Boltzmann distribution over states,
+<em>e<sup>−E<sub>i</sub>/kT</sup> / Z</em>. Put <em>z = −E/kT</em> and the two expressions are
+identical. From there it is one short step to reading a logit as a negative energy and a class
+probability as a state occupancy.</p>
+
+<p>The step is not baseless. Grathwohl and colleagues showed that an ordinary classifier can be
+reinterpreted as an energy-based model, its logits defining an energy
+function.<sup><a href="#r1">1</a></sup> But that energy is over the model's own input space,
+fitted to labels, and the things it distributes mass over are label classes, not conformations.
+Same algebra, different quantity. Nothing in the training objective ever saw a temperature.</p>
+
+<h2>What calibration actually guarantees</h2>
+
+<p>Calibration is a claim about frequencies across examples. Guo and colleagues put it this way:
+of 100 predictions each made with confidence 0.8, about 80 should be
+correct.<sup><a href="#r2">2</a></sup> Expected calibration error is the average gap between
+confidence and accuracy, measured in bins.</p>
+
+<p>So a low ECE on an agonist-versus-antagonist head means that among the ligands scored 0.9,
+about 90% carried an agonist label. That is worth having: the score can be read as a frequency
+and thresholded honestly. It says nothing about how one receptor-ligand complex distributes
+itself across conformational states. The first number averages over molecules in a dataset, the
+second over time in a single system, and a model can be perfect on the first while mute on the
+second.</p>
+
+<h2>Activity is a shift in a population</h2>
+
+<p>This matters because the label is standing in for a distribution. A receptor in solution is
+not in the active state or the inactive one; it occupies several, and a ligand changes the
+occupancies. <sup>19</sup>F NMR on the A<sub>2A</sub> adenosine receptor resolves an ensemble
+of four states in equilibrium, and ligands of different efficacy select different members of it:
+full agonists stabilize the fully active S3′, while the partial agonist LUF5834 raises the
+population of S3, a distinct active intermediate.<sup><a href="#r3">3</a></sup> Later work from
+the same group states it directly, that the relative populations of S3 and S3′ are increased by
+partial and full agonist respectively.<sup><a href="#r4">4</a></sup></p>
+
+<p>Efficacy is the size and direction of that shift. A binary label collapses it to one bit. A
+partial agonist and a full agonist are both labeled agonist, a model learns to put both near 1,
+and a calibrated 0.9 for each is consistent with the model being right about both. What
+separates them, how far the equilibrium moved, was never in the target. Calibration cannot
+recover a quantity the labels do not contain, and that is not a defect of calibration. It is
+what calibration is.</p>
+
+<h2>What would have to change</h2>
+
+<p>The target, first. Three directions I think are worth their cost:</p>
+
+<ul>
+  <li>Continuous labels from simulation: state occupancies from a Markov state model, or a
+  microswitch coordinate such as TM6 displacement, regressed rather than classified. Kohlhoff
+  and colleagues lumped roughly 2 ms of β<sub>2</sub>AR simulation into a macrostate model and
+  found the agonist stabilizing active-like conformations while the inverse agonist and the apo
+  receptor never reached them.<sup><a href="#r5">5</a></sup> That is supervision with a
+  magnitude in it.</li>
+  <li>Ensembles as input rather than one snapshot, so the model is asked how its prediction
+  varies across conformations instead of being handed one and asked for a verdict.</li>
+  <li>Quantitative efficacy where it exists, E<sub>max</sub> against a named reference agonist,
+  in place of a mode-of-action label mined from assay text.</li>
+</ul>
+
+<p>None of these is cheap. Trajectories at that length are expensive, E<sub>max</sub> values sit
+in incompatible assay formats with different reference compounds, and an ensemble input
+multiplies the compute per example. The first thing I would try is the cheapest one: a
+microswitch distance as an auxiliary regression target, on the structures that already exist.</p>
+
+<h2>So</h2>
+
+<p>Use the score for what it was calibrated for, which is ranking and triage across a library.
+When the question turns to mechanism, how far the equilibrium moved, whether a compound is
+partial or full, which state it selects, the score is the wrong instrument and a lower ECE will
+not make it the right one.</p>
+
+<p>This is the same boundary as <a href="pocket-not-switch.html">last time</a>, one layer in. A
+co-folding confidence describes the complex, not the affinity; a calibrated activity probability
+describes a set of ligands, not a set of states. The numbers are fine. The readings are not.</p>
+
+<h2>Sources</h2>
+
+<ol class="refs">
+  <li id="r1">Grathwohl, W., Wang, K.-C., Jacobsen, J.-H., Duvenaud, D., Norouzi, M., Swersky, K.
+  Your classifier is secretly an energy based model and you should treat it like one.
+  <em>ICLR</em> (2020). arXiv:1912.03263.
+  <a href="https://arxiv.org/abs/1912.03263">arxiv.org/abs/1912.03263</a></li>
+  <li id="r2">Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. On calibration of modern neural
+  networks. <em>Proceedings of the 34th International Conference on Machine Learning</em>,
+  PMLR 70, 1321–1330 (2017).
+  <a href="https://proceedings.mlr.press/v70/guo17a.html">proceedings.mlr.press/v70/guo17a.html</a></li>
+  <li id="r3">Ye, L., Van Eps, N., Zimmer, M., Ernst, O. P., Prosser, R. S. Activation of the
+  A2A adenosine G-protein-coupled receptor by conformational selection.
+  <em>Nature</em> 533, 265–268 (2016).
+  <a href="https://doi.org/10.1038/nature17668">10.1038/nature17668</a></li>
+  <li id="r4">Ye, L., Neale, C., Sljoka, A. et al., Prosser, R. S. Mechanistic insights into
+  allosteric regulation of the A2A adenosine G protein-coupled receptor by physiological
+  cations. <em>Nature Communications</em> 9, 1372 (2018).
+  <a href="https://doi.org/10.1038/s41467-018-03314-9">10.1038/s41467-018-03314-9</a></li>
+  <li id="r5">Kohlhoff, K. J., Shukla, D., Lawrenz, M. et al., Pande, V. S. Cloud-based
+  simulations on Google Exacycle reveal ligand modulation of GPCR activation pathways.
+  <em>Nature Chemistry</em> 6, 15–21 (2014).
+  <a href="https://doi.org/10.1038/nchem.1821">10.1038/nchem.1821</a></li>
+</ol>
+
+<section id="comments">
+  <h2>Comments</h2>
+  <p class="note">Comments are signed in with GitHub and kept as discussions on this
+  site's repository, so a reply here is one you can point at later.</p>
+  <div id="giscus"></div>
+</section>
+
+<script>
+(function () {
+  /* giscus comments. Values generated by giscus.app for the Comments category of
+     hyojin0912/hyojin0912.github.io. The section stays hidden if CATEGORY_ID is ever
+     blanked, so the page cannot show a broken comment box. */
+  var REPO = 'hyojin0912/hyojin0912.github.io';
+  var REPO_ID = 'R_kgDOWPpEKA';
+  var CATEGORY = 'Comments';
+  var CATEGORY_ID = 'DIC_kwDOWPpEKM4DNSEd';
+
+  var host = document.getElementById('giscus');
+  var section = document.getElementById('comments');
+  if (!host || !section) { return; }
+
+  if (!CATEGORY_ID || CATEGORY_ID.indexOf('PASTE_') === 0) {
+    section.hidden = true;
+    return;
+  }
+
+  function theme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  var el = document.createElement('script');
+  el.src = 'https://giscus.app/client.js';
+  el.async = true;
+  el.crossOrigin = 'anonymous';
+  el.setAttribute('data-repo', REPO);
+  el.setAttribute('data-repo-id', REPO_ID);
+  el.setAttribute('data-category', CATEGORY);
+  el.setAttribute('data-category-id', CATEGORY_ID);
+  el.setAttribute('data-mapping', 'pathname');
+  el.setAttribute('data-strict', '0');
+  el.setAttribute('data-reactions-enabled', '1');
+  el.setAttribute('data-emit-metadata', '0');
+  el.setAttribute('data-input-position', 'bottom');
+  el.setAttribute('data-theme', theme());
+  el.setAttribute('data-lang', 'en');
+  host.appendChild(el);
+
+  var obs = new MutationObserver(function () {
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (!frame) { return; }
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+  });
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+
+<footer class="site">
+  <p>December 2026. Comments welcome.</p>
+</footer>
+
+</div>
+</body>
+</html>
